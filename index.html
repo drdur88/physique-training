@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0d11">
+<title>Physique Training</title>
+<script>
+(function(){
+  let t='dark';
+  try{
+    const saved=localStorage.getItem('pt_theme');
+    if(saved==='light'||saved==='dark') t=saved;
+  }catch(e){}
+  document.documentElement.dataset.theme=t;
+  document.documentElement.style.colorScheme=t;
+})();
+</script>
+<style>
+:root{--bg:#090c10;--surface:#11161c;--surface2:#171d24;--surface3:#202832;--text:#f7f9fb;--muted:#98a5b2;--line:#29333e;--accent:#f5f7f9;--accentText:#0a0d11;--good:#79d987;--goodBg:#102719;--dan[...]
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:radial-gradient(circle at 95% -10%,rgba(255,255,255,.07),transparent 28%),linear-gradient(180deg,#[...]
+header{position:sticky;top:0;z-index:20;margin:0 -12px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:linear-gradient(180deg,rgba(9,12,16,.99),rgba(9,12,16,.9));backdrop-filter:b[...]
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}.topcontrols{display:flex;align-items:center;gap:7px;flex-shrink:0}.themebtn{width:40px;height:40px;padding:0;border-[...]
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px;padding:4px;background:#0e1318;border:1px solid var(--line);border-radius:13px}.nav button{min-height:38px;border:none;[...]
+.view{display:none;padding-top:14px}.view.active{display:block}.card{border:1px solid var(--line);border-radius:19px;background:var(--surface);padding:14px}.hero{padding:18px;border:1px solid var([...]
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.stat{padding:10px;border:1px solid var(--line);border-radius:13px;background:#0e1318;min-width:0}.stat sp[...]
+.daystrip{display:flex;gap:8px;overflow:auto;padding:2px 0 6px;scrollbar-width:none}.daystrip::-webkit-scrollbar{display:none}.daychip{min-width:80px;min-height:70px;padding:9px;border:1px solid v[...]
+.progress{height:9px;background:#090e12;border:1px solid var(--line);border-radius:999px;overflow:hidden}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ccd7df,#[...]
+.warmcompact{border:1px solid var(--line);border-radius:16px;background:#0e1419;padding:12px}.warmcompact .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.warmcompact .[...]
+.exercise{border:1px solid var(--line);border-radius:18px;background:var(--surface);margin:9px 0;overflow:hidden}.exercise.done{border-color:#305f39;background:#101a13}.exhead{display:flex;gap:10p[...]
+.restbar{position:fixed;left:0;right:0;bottom:0;z-index:22;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(8,11,14,.97);backdrop-filter:bl[...]
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.field span{display:block;font-size:11px;color:var(--muted);marg[...]
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.74);display:none;place-items:end center;padding:10px}.modal.open{display:grid}.sheet{width:min(700px,100%);max-height:88vh;overflow:[...]
+@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}.grid4,.grid2{grid-template-columns:1fr 1fr}.historyrow{grid-template-columns:52px 1fr 1fr}.historyrow>*:nth-child(4){display:non[...]
+@media(max-width:440px){.app{padding-left:9px;padding-right:9px}header{margin-left:-9px;margin-right:-9px;padding-left:9px;padding-right:9px}.quickrow{grid-template-columns:1fr 1fr}.quickrow .bigs[...]
+
+html[data-theme="light"]{
+  --bg:#f4f6f8;--surface:#ffffff;--surface2:#f0f3f6;--surface3:#e6ebf0;
+  --text:#15191e;--muted:#66717d;--line:#d7dde3;--accent:#15191e;--accentText:#ffffff;
+  --good:#2f9e44;--goodBg:#eaf7ed;--danger:#c83f3f;--shadow:0 14px 36px rgba(25,34,44,.09)
+}
+html[data-theme="light"]{background:var(--bg)}
+html[data-theme="light"] body{background:radial-gradient(circle at 95% -10%,rgba(20,30,40,.045),transparent 28%),linear-gradient(180deg,#f7f8fa,#eef2f5 55%,#f7f8fa)}
+html[data-theme="light"] header{background:linear-gradient(180deg,rgba(247,248,250,.98),rgba(247,248,250,.92));border-bottom-color:rgba(205,213,221,.92)}
+html[data-theme="light"] .nav{background:#edf1f4}
+html[data-theme="light"] .hero{background:linear-gradient(135deg,rgba(20,30,40,.035),transparent 45%),var(--surface)}
+html[data-theme="light"] .stat,
+html[data-theme="light"] .daychip,
+html[data-theme="light"] .warmcompact,
+html[data-theme="light"] .timerpill,
+html[data-theme="light"] .weekend,
+html[data-theme="light"] .programcard{background:#f8fafb}
+html[data-theme="light"] .progress{background:#e8edf1}
+html[data-theme="light"] .progress>span{background:linear-gradient(90deg,#4a5661,#15191e)}
+html[data-theme="light"] input,
+html[data-theme="light"] textarea{background:#ffffff;color:var(--text)}
+html[data-theme="light"] .check{background:#ffffff}
+html[data-theme="light"] .sheet{background:#ffffff}
+html[data-theme="light"] .guidecue{background:#f6f8fa;color:#46515c}
+html[data-theme="light"] .guidecue strong{color:#15191e}
+html[data-theme="light"] .restbar{background:rgba(249,250,251,.97)}
+html[data-theme="light"] .exercise.done{background:#eef8f0;border-color:#8ecb98}
+html[data-theme="light"] .daychip.complete:not(.active){background:#eef8f0;border-color:#8ecb98;color:#225d2d}
+html[data-theme="light"] button.good{background:#eaf7ed;border-color:#8ecb98;color:#225d2d}
+html[data-theme="light"] .toast{background:#eaf7ed;border-color:#8ecb98;color:#225d2d}
+html[data-theme="light"] .depthchoice.active span{color:#d8dee4}
+html[data-theme="light"] #completeBox{background:#eef8f0 !important;border-color:#8ecb98 !important}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="toprow">
+    <div class="brand"><div class="logo">P</div><div class="brandcopy"><b>Physique Training</b><span id="programName"></span></div></div>
+    <div class="topcontrols"><button id="themeButton" class="themebtn" aria-label="Skift til light mode" title="Skift tema">☀</button><button id="depthButton" class="depthbtn">Simpel ▾</button[...]
+  </div>
+  <nav class="nav"><button class="active" data-view="home">I dag</button><button data-view="workout">Træning</button><button data-view="progress">Progress</button></nav>
+</header>
+<main>
+<section id="view-home" class="view active">
+  <div class="hero">
+    <div class="eyebrow" id="homeEyebrow">I dag</div>
+    <h1 id="homeTitle"></h1>
+    <p id="homeDesc"></p>
+    <div class="actions"><button class="primary" id="homePrimary">Start træning →</button><button id="chooseDayHome">Vælg dag</button></div>
+    <div class="stats"><div class="stat"><span>Uge</span><b id="weekStat"></b></div><div class="stat"><span>Uge færdig</span><b id="weekProgress"></b></div><div class="stat"><span>Kalorier</span>[...]
+  </div>
+  <div class="section card"><div class="sectionhead"><div><h2>Ugen</h2><p>Mandag–fredag. Weekenden er fri.</p></div><button class="link" id="weekPick">Uge 1 ▾</button></div><div id="homeDays" [...]
+  <div class="section card"><div class="sectionhead"><div><h2>Din simple scoreboard</h2><p>Det er nok at følge disse fire ting.</p></div></div><div class="grid2"><div class="stat"><span>Vægttren[...]
+</section>
+
+<section id="view-workout" class="view">
+  <div class="card"><div class="workhead"><div><div class="eyebrow" id="workEyebrow"></div><h1 id="workTitle"></h1><div class="meta" id="workMeta"></div></div><div class="timerpill" id="sessionTim[...]
+  <div id="workoutBody"></div>
+  <div id="completeBox" class="section card" style="display:none;border-color:#315f3a;background:#0f1d13"><h2 style="margin:0">Træning færdig ✓</h2><p class="small">Godt. Stop her. Mere er ikk[...]
+</section>
+
+<section id="view-progress" class="view">
+  <div class="card"><div class="sectionhead"><div><h2>Ugentligt check-in</h2><p>30 sekunder. Kig på trends, ikke enkelte dage.</p></div></div><div class="grid4"><label class="field"><span>Gns. v[...]
+  <div class="section card"><div class="sectionhead"><div><h2>Seneste uger</h2><p>Dine gemte check-ins.</p></div></div><div id="history" class="history"></div></div>
+  <div class="section card"><div class="sectionhead"><div><h2>Program</h2><p>Skift program uden at miste dine data.</p></div></div><div id="programCards"></div><div class="actions"><button id="ex[...]
+</section>
+</main>
+</div>
+
+<div id="restBar" class="restbar"><div class="restinner"><div class="restcopy"><small id="footerSmall">Uge</small><b id="footerMain">0% færdig</b></div><div id="restTime" class="resttime">—</d[...]
+
+<div id="depthModal" class="modal"><div class="sheet"><div class="sheethead"><div><div class="eyebrow">Visning</div><h2>Hvor meget vil du se?</h2></div><button data-close="depthModal">Luk</button[...]
+<div id="dayModal" class="modal"><div class="sheet"><div class="sheethead"><div><div class="eyebrow">Vælg dag</div><h2>Træningsdag</h2></div><button data-close="dayModal">Luk</button></div><div[...]
+<div id="guideModal" class="modal"><div class="sheet"><div class="sheethead"><div><div class="eyebrow">Guide</div><h2 id="guideTitle"></h2><div class="meta" id="guideRx"></div></div><button data-[...]
+<div id="weekModal" class="modal"><div class="sheet"><div class="sheethead"><div><div class="eyebrow">Uge</div><h2>Vælg uge</h2></div><button data-close="weekModal">Luk</button></div><div id="we[...]
+<div id="toast" class="toast">Gemt</div>
+<script>
+function ex(name,sets,rest,progression,cues,search){return{name,sets,rest,progression,cues,search}}
+const programs={
+physique4:{title:'4-Day Physique Cut',desc:'Best default for your current phase: preserve strength, lose fat, and emphasize shoulders, lats, upper chest, legs and abs.',tag:'Recommended now · 4 [...]
+{key:'mon',label:'Mon',title:'Upper A — Strength',warmup:['5–7 min easy bike, rower or treadmill.','Band pull-aparts 2 × 15 + scapular push-ups 1 × 10.','Bench ramp-up: empty bar × 15, 60 [...]
+ex('Barbell Bench Press','4 × 4–6','3–4 min','100 kg: build from 4×4 toward 4×6, then add 2.5 kg.',['Shoulder blades back and down.','Feet planted and stable.','Touch the same lower-chest [...]
+ex('Chest-Supported Row','4 × 6–10','2–3 min','Add reps first; increase weight after 4×10 clean reps.',['Keep chest on pad.','Pull elbows back without shrugging.','Pause at peak contraction[...]
+ex('Incline Dumbbell Press','3 × 8–10','2 min','Increase load after 3×10 clean reps.',['Bench about 20–30°.','Lower under control.','Keep shoulders down.'],'incline dumbbell press form'),
+ex('Neutral-Grip Lat Pulldown','3 × 8–12','2 min','Add weight after 3×12.',['Drive elbows toward hips.','Use a full stretch at the top.','Avoid leaning far back.'],'neutral grip lat pulldown [...]
+ex('Cable Lateral Raise','4 × 12–20','60–90 sec','Priority movement for shoulder width.',['Lead with elbow.','No swinging.','Keep traps relaxed.'],'cable lateral raise form'),
+ex('EZ-Bar Curl','3 × 8–12','60–90 sec','Add reps before load.',['Upper arms fixed.','Fully extend elbows.','Avoid rocking torso.'],'ez bar curl form'),
+ex('Cable Triceps Pushdown','3 × 8–12','60–90 sec','Use rope or bar depending on comfort.',['Elbows stay near sides.','Full extension.','Control the return.'],'cable triceps pushdown form')][...]
+{key:'tue',label:'Tue',title:'Lower A — Strength',warmup:['5–8 min easy bike or incline walk.','Bodyweight squat 2 × 10 + hip-hinge drill 2 × 10.','Smith squat ramp-up: light × 10, ~40% ×[...]
+ex('Smith Machine Squat','4 × 6–8','3 min','Use the stance that lets you squat deeply and comfortably.',['Whole foot planted.','Control descent.','Drive through mid-foot.'],'smith machine squa[...]
+ex('Romanian Deadlift','3 × 6–8','3 min','Think hamstrings and hip hinge, not touching the floor.',['Soft knees.','Push hips backward.','Keep bar close.'],'romanian deadlift form'),
+ex('Leg Press','3 × 8–12','2–3 min','Increase load after 3×12 controlled reps.',['Controlled depth.','Lower back stays on pad.'],'leg press form'),
+ex('Leg Curl','3 × 10–15','90 sec','Control the eccentric and squeeze the hamstrings.',['Keep hips stable.','Full curl.','Slow return.'],'leg curl form'),
+ex('Standing Calf Raise','4 × 10–15','60–90 sec','No bouncing.',['Stretch at bottom.','Pause at top.','Use full range.'],'standing calf raise form'),
+ex('Cable Crunch','3 × 10–15','60–90 sec','Add weight gradually over time.',['Round ribs toward pelvis.','Move spine, not just hips.'],'cable crunch form')]},
+{key:'wed',label:'Wed',title:'Zone 2 + Recovery',warmup:['Start with 5 easy minutes before settling into Zone 2.'],exercises:[ex('Zone 2 Cardio','30–40 min','Continuous','Weeks 1–4: ~30 min; [...]
+{key:'thu',label:'Thu',title:'Upper B — Hypertrophy',warmup:['5–7 min easy cardio.','Band pull-aparts 2 × 15 + light external rotations 1 × 12/side.','Ramp up the incline press with 3 progr[...]
+ex('Incline Dumbbell or Smith Press','4 × 6–10','2–3 min','Main upper-chest hypertrophy lift.',['Low incline.','Stable shoulder blades.','Controlled stretch.'],'incline smith machine press f[...]
+ex('Neutral-Grip Lat Pulldown','4 × 8–12','2 min','Main lat-width movement.',['Drive elbows to hips.','Keep torso mostly fixed.'],'lat pulldown form'),
+ex('Machine Chest Press','3 × 8–12','2 min','Push hard without shoulders rolling forward.',['Handles around mid-chest.','Control the stretched position.'],'machine chest press form'),
+ex('Single-Arm Cable Row','3 × 10–12 / side','90 sec','Avoid twisting your torso.',['Reach shoulder blade slightly forward.','Pull elbow back and down.'],'single arm cable row form'),
+ex('Cable Lateral Raise','4 × 12–20','60–90 sec','Keep this strict even if the load is light.',['Minimal momentum.','No shrugging.'],'cable lateral raise form'),
+ex('Reverse Pec Deck','3 × 15–20','60–90 sec','Rear-delt priority.',['Move upper arms out and back.','Keep shoulders down.'],'reverse pec deck form'),
+ex('Preacher Curl','3 × 10–12','60–90 sec','Use a load you can control at the bottom.',['Upper arms fixed.','No bounce.'],'preacher curl form'),
+ex('Overhead Cable Triceps Extension','3 × 10–15','60–90 sec','Long-head triceps emphasis.',['Reach a full stretch.','Keep elbows controlled.'],'overhead cable triceps extension form')]},
+{key:'fri',label:'Fri',title:'Recovery',warmup:['No formal warm-up. Keep the day easy.'],exercises:[ex('Easy Walking','8,000+ steps','Across day','No need to make this a hard cardio day.',['Relax[...]
+{key:'sat',label:'Sat',title:'Lower B + Delts + Abs',warmup:['5–8 min easy bike or incline walk.','Bodyweight squat 2 × 10 + reverse lunge 1 × 8/side + hip hinge 1 × 10.','Ramp up hack squat[...]
+ex('Hack Squat or Smith Squat','3 × 8–12','2–3 min','Choose whichever feels best at your height.',['Controlled depth.','Stable foot pressure.'],'hack squat form'),
+ex('Bulgarian Split Squat','3 × 8–12 / leg','2 min','Start lighter than you think.',['Use a stable stance.','Push through front leg.'],'bulgarian split squat form'),
+ex('Romanian Deadlift','3 × 8–12','2–3 min','Slightly lighter than Tuesday.',['Hips back.','Bar close.','Prioritize hamstring tension.'],'romanian deadlift form'),
+ex('Leg Curl','3 × 10–15','90 sec','Full range every rep.',['Keep hips stable.','Slow return.'],'leg curl form'),
+ex('Leg Extension','3 × 12–20','60–90 sec','Final set can approach technical failure.',['Controlled bottom.','Hard quad squeeze at top.'],'leg extension form'),
+ex('Calf Raise','4 × 12–20','60–90 sec','No bouncing.',['Full stretch.','Full contraction.'],'calf raise form'),
+ex('Dumbbell Lateral Raise','3 × 15–25','60 sec','Shoulder-width specialization.',['Strict motion.','No swinging.'],'dumbbell lateral raise form'),
+ex('Cable Crunch','3 × 10–15','60–90 sec','Add weight as reps improve.',['Flex spine.','Ribs to pelvis.'],'cable crunch form')]},
+{key:'sun',label:'Sun',title:'Zone 2 / Long Walk',warmup:['Begin with 5 easy minutes.'],exercises:[ex('Zone 2 or Long Walk','30–45 min','Continuous','Choose the long walk if your legs are tired[...]
+fullbody3:{title:'3-Day Full Body',desc:'Busy-week option. Lower volume, but enough to maintain strength and muscle while cutting.',tag:'Busy-week option · 3 lifting days',days:[
+{key:'mon',label:'Mon',title:'Full Body A',warmup:['5–7 min easy cardio.','Bodyweight squat 1 × 10 + band pull-aparts 1 × 15.','Ramp up bench and squat.'],exercises:[ex('Barbell Bench Press',[...]
+{key:'wed',label:'Wed',title:'Full Body B',warmup:['5–7 min easy cardio.','Band pull-aparts 2 × 15.','Ramp up incline press.'],exercises:[ex('Incline Dumbbell Press','4 × 6–10','2–3 min',[...]
+{key:'fri',label:'Fri',title:'Full Body C',warmup:['5–7 min easy cardio.','Bodyweight squat 1 × 10 + hip hinge 1 × 10.','Ramp up first press and squat.'],exercises:[ex('Machine Chest Press','[...]
+{key:'sat',label:'Sat',title:'Zone 2',warmup:['Start easy for 5 minutes.'],exercises:[ex('Zone 2 Cardio','30–40 min','Continuous','Easy-moderate aerobic work.',['Short-sentence talk test.'],'zo[...]
+{key:'sun',label:'Sun',title:'Zone 2 / Walk',warmup:['Start easy.'],exercises:[ex('Zone 2 or Long Walk','30–45 min','Continuous','Recovery-oriented.',['Finish fresh.'],'zone 2 cardio walking')][...]
+physique5:{title:'5-Day Physique Specialization',desc:'Later-phase option when recovery is strong. Adds more delt, lat and arm work.',tag:'Later phase · 5 lifting days',days:[
+{key:'mon',label:'Mon',title:'Upper Strength',warmup:['5–7 min easy cardio.','Band pull-aparts 2 × 15.','Ramp up bench.'],exercises:[ex('Barbell Bench Press','4 × 4–6','3–4 min','Strength[...]
+{key:'tue',label:'Tue',title:'Lower Strength',warmup:['5–8 min bike.','Squat + hinge drills.','Ramp up Smith squat.'],exercises:[ex('Smith Machine Squat','4 × 5–8','3 min','Main squat.',['Co[...]
+{key:'thu',label:'Thu',title:'Push Hypertrophy',warmup:['5–7 min easy cardio.','Shoulder activation.','Ramp up incline press.'],exercises:[ex('Incline Smith Press','4 × 8–10','2–3 min','Up[...]
+{key:'fri',label:'Fri',title:'Pull Hypertrophy',warmup:['5–7 min easy cardio.','Scapular pulldowns 1 × 12.','Ramp up first row.'],exercises:[ex('Neutral-Grip Lat Pulldown','4 × 8–12','2 min[...]
+{key:'sat',label:'Sat',title:'Legs + Specialization',warmup:['5–8 min easy bike.','Squat + lunge + hinge warm-up.','Ramp up hack squat.'],exercises:[ex('Hack Squat','4 × 8–12','2–3 min','Q[...]
+{key:'sun',label:'Sun',title:'Zone 2 / Rest',warmup:['Start easy.'],exercises:[ex('Zone 2 or Long Walk','30–45 min','Continuous','Keep this recovery-friendly.',['Finish fresh.'],'zone 2 cardio [...]
+
+// --- Weekday-only schedule -------------------------------------------------
+(function makeProgramsWeekdayOnly(){
+  // 4-day plan: Mon/Tue/Thu/Fri lifting + Wed Zone 2. No weekend sessions.
+  const p4=programs.physique4;
+  const p4mon=p4.days.find(d=>d.key==='mon');
+  const p4tue=p4.days.find(d=>d.key==='tue');
+  const p4wed=p4.days.find(d=>d.key==='wed');
+  const p4thu=p4.days.find(d=>d.key==='thu');
+  const p4sat=p4.days.find(d=>d.key==='sat');
+  p4sat.key='fri'; p4sat.label='Fri'; p4sat.title='Lower B + Delts + Abs';
+  p4.days=[p4mon,p4tue,p4wed,p4thu,p4sat];
+  p4.desc='Your recommended cut plan: four lifting days plus Wednesday Zone 2, all Monday–Friday. Weekends are full recovery.';
+  p4.tag='Recommended now · Mon–Fri only';
+
+  // Add a short second Zone 2 option to Tuesday without creating a weekend session.
+  p4tue.exercises.push(ex('Optional Zone 2 Finisher','20–25 min','Continuous','Use this as your second weekly aerobic exposure when energy is good.',['Easy-moderate pace.','You should still be [...]
+
+  // 3-day full body: lifting M/W/F, Zone 2 Tue/Thu.
+  const p3=programs.fullbody3;
+  const p3mon=p3.days.find(d=>d.key==='mon');
+  const p3wed=p3.days.find(d=>d.key==='wed');
+  const p3fri=p3.days.find(d=>d.key==='fri');
+  const oldSat=p3.days.find(d=>d.key==='sat');
+  const oldSun=p3.days.find(d=>d.key==='sun');
+  const tueCardio={...oldSat,key:'tue',label:'Tue',title:'Zone 2 + Recovery'};
+  const thuCardio={...oldSun,key:'thu',label:'Thu',title:'Zone 2 + Recovery'};
+  p3.days=[p3mon,tueCardio,p3wed,thuCardio,p3fri];
+  p3.desc='Busy-week option: full body Monday, Wednesday and Friday; Zone 2 Tuesday and Thursday. Weekends stay free.';
+  p3.tag='3 lifting days · Mon–Fri only';
+
+  // 5-day specialization: every lifting session Monday–Friday.
+  const p5=programs.physique5;
+  const p5mon=p5.days.find(d=>d.key==='mon');
+  const p5tue=p5.days.find(d=>d.key==='tue');
+  const p5pull=p5.days.find(d=>d.key==='fri');
+  const p5push=p5.days.find(d=>d.key==='thu');
+  const p5legs=p5.days.find(d=>d.key==='sat');
+  p5pull.key='wed'; p5pull.label='Wed'; p5pull.title='Pull Hypertrophy';
+  p5legs.key='fri'; p5legs.label='Fri'; p5legs.title='Legs + Specialization';
+  p5.days=[p5mon,p5tue,p5pull,p5push,p5legs];
+  p5.desc='Later-phase specialization: five lifting sessions Monday–Friday, with Saturday and Sunday fully off.';
+  p5.tag='Later phase · 5 weekdays';
+})();
+const $=id=>document.getElementById(id);
+const weekdayNames={mon:'Mandag',tue:'Tirsdag',wed:'Onsdag',thu:'Torsdag',fri:'Fredag'};
+let currentProgram=localStorage.getItem('pt_program')||'physique4';if(!programs[currentProgram])currentProgram='physique4';
+let currentWeek=Math.min(16,Math.max(1,Number(localStorage.getItem('pt_week')||1)));
+let depth=localStorage.getItem('pt_depth')||'simple';if(!['simple','detail','advanced'].includes(depth))depth='simple';
+let activeDay=localStorage.getItem(`pt_active_${currentProgram}`)||suggestedDay();
+let openExercise=null,restRemaining=0,restInterval=null,sessionInterval=null;
+let theme=document.documentElement.dataset.theme==='light'?'light':'dark';
+function applyTheme(t,announce=false){
+  theme=t==='light'?'light':'dark';
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.colorScheme=theme;
+  try{localStorage.setItem('pt_theme',theme)}catch(e){}
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content',theme==='light'?'#f4f6f8':'#0a0d11');
+  const b=$('themeButton');
+  if(b){
+    b.textContent=theme==='light'?'☾':'☀';
+    b.setAttribute('aria-label',theme==='light'?'Skift til dark mode':'Skift til light mode');
+    b.title=theme==='light'?'Dark mode':'Light mode';
+  }
+  if(announce) toast(theme==='light'?'Light mode':'Dark mode');
+}
+
+function stateKey(p=currentProgram,w=currentWeek){return `pt_data_${p}_w${w}`}
+function loadState(p=currentProgram,w=currentWeek){try{return JSON.parse(localStorage.getItem(stateKey(p,w))||'{}')}catch{return {}}}
+function saveState(s,p=currentProgram,w=currentWeek){localStorage.setItem(stateKey(p,w),JSON.stringify(s))}
+function get(o,p,d=''){return p.split('.').reduce((a,k)=>a&&a[k]!==undefined?a[k]:undefined,o)??d}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function toast(msg='Gemt'){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1100)}
+function yt(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
+function isWeekend(){const d=new Date().getDay();return d===0||d===6}
+function todayKey(){return ['sun','mon','tue','wed','thu','fri','sat'][new Date().getDay()]}
+function suggestedDay(){const p=programs[currentProgram],k=todayKey();if(p.days.some(d=>d.key===k))return k;return p.days[0].key}
+function dayObj(key=activeDay){return programs[currentProgram].days.find(d=>d.key===key)||programs[currentProgram].days[0]}
+function setView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===`view-${v}`));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',[...]
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+function ensureEx(s,day,i){s.days??={};s.days[day]??={};s.days[day].ex??={};s.days[day].ex[i]??={}}
+function setCount(e){const m=String(e.sets).match(/^(\d+)/);return m?Math.min(7,Math.max(1,Number(m[1]))):1}
+function dayStatus(d,s=loadState()){const total=d.warmup.length+d.exercises.length;const done=d.warmup.filter((_,i)=>get(s,`days.${d.key}.warm.${i}`,false)).length+d.exercises.filter((_,i)=>get(s[...]
+function weekStatus(){const s=loadState();let total=0,done=0;programs[currentProgram].days.forEach(d=>{const x=dayStatus(d,s);total+=x.total;done+=x.done});return{total,done,pct:total?Math.round([...]
+function renderDayStrip(container,modal=false){container.innerHTML='';const s=loadState();programs[currentProgram].days.forEach(d=>{const st=dayStatus(d,s),b=document.createElement('button');b.cl[...]
+function renderHome(){const p=programs[currentProgram],s=loadState(),ws=weekStatus();$('programName').textContent=p.title;$('depthButton').textContent=depth==='simple'?'Simpel ▾':depth==='detai[...]
+$('chooseDayHome').addEventListener('click',()=>{renderDayStrip($('modalDays'),true);openModal('dayModal')});$('chooseDayWorkout').addEventListener('click',()=>{renderDayStrip($('modalDays'),true[...]
+function priorPerformance(day,i){if(currentWeek<=1)return'';const s=loadState(currentProgram,currentWeek-1),sets=get(s,`days.${day}.ex.${i}.sets`,{});return Object.keys(sets).sort((a,b)=>a-b).map[...]
+function currentSetIndex(s,d,i,e){const n=setCount(e);for(let j=0;j<n;j++)if(!get(s,`days.${d}.ex.${i}.sets.${j}.done`,false))return j;return n-1}
+function renderWorkout(){const d=dayObj(),s=loadState(),st=dayStatus(d,s);if(openExercise===null||openExercise>=d.exercises.length){openExercise=d.exercises.findIndex((_,i)=>!get(s,`days.${d.key}[...]
+function renderWarmup(d,s){const box=document.createElement('div');box.innerHTML='<div class="blocklabel">Warm-up</div>';const inner=document.createElement('div');inner.className='warmcompact';co[...]
+function renderExercise(d,e,i,s){const done=get(s,`days.${d.key}.ex.${i}.done`,false),prev=priorPerformance(d.key,i),card=document.createElement('article');card.className=`exercise ${done?'done':[...]
+function renderQuickLog(d,e,i,s,idx,n){const q=document.createElement('div');q.className='quicklog';const set=get(s,`days.${d.key}.ex.${i}.sets.${idx}`,{}),allDone=Array.from({length:n},(_,j)=>ge[...]
+function renderSetTable(d,e,i,s,n,advanced){const t=document.createElement('div');t.className='settable';let html=`<div class="setrow ${advanced?'advanced':''}"><div></div><div class="small" styl[...]
+function bindWorkout(d){const body=$('workoutBody');const warmAll=body.querySelector('[data-warmall]');if(warmAll)warmAll.addEventListener('click',()=>{const s=loadState();s.days??={};s.days[d.ke[...]
+function saveSet(day,code,field,val){const[i,j]=code.split(':'),s=loadState();ensureEx(s,day,i);s.days[day].ex[i].sets??={};s.days[day].ex[i].sets[j]??={};s.days[day].ex[i].sets[j][field]=val;sav[...]
+function completeSet(d,code){const[i,j]=code.split(':'),s=loadState();ensureEx(s,d.key,i);s.days[d.key].ex[i].sets??={};s.days[d.key].ex[i].sets[j]??={};s.days[d.key].ex[i].sets[j].done=!s.days[d[...]
+function moveToNextExercise(d,i){const next=d.exercises.findIndex((_,k)=>k>Number(i)&&!get(loadState(),`days.${d.key}.ex.${k}.done`,false));if(next>=0)openExercise=next}
+function parseRest(txt){let m=String(txt).match(/(\d+)(?:–|-)(\d+)\s*min/);if(m)return Math.round((Number(m[1])+Number(m[2]))/2*60);m=String(txt).match(/(\d+)\s*min/);if(m)return Number(m[1])*6[...]
+function startRest(sec){restRemaining=sec;clearInterval(restInterval);$('restBar').classList.add('restactive');renderRest();restInterval=setInterval(()=>{restRemaining--;renderRest();if(restRemai[...]
+function fmt(ms){if(!ms||ms<0)return'—';const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return`${m}:${String(s).padStart(2,'0')}`}function updateSessionTimer(){clearInterval(sessionInt[...]
+function openGuide(e){$('guideTitle').textContent=e.name;$('guideRx').textContent=`${e.sets} · Pause ${e.rest}`;$('guideCues').innerHTML=e.cues.map((c,i)=>`<div class="guidecue"><strong>${i+1}.<[...]
+function renderProgress(){const s=loadState();$('avgWeight').value=get(s,'checkin.avgWeight','');$('waist').value=get(s,'checkin.waist','');$('steps').value=get(s,'checkin.steps','');$('energy').[...]
+function renderPrograms(){const box=$('programCards');box.innerHTML='';Object.entries(programs).forEach(([key,p])=>{const d=document.createElement('div');d.className=`programcard ${key===currentP[...]
+function setWeek(w){currentWeek=Math.min(16,Math.max(1,w));localStorage.setItem('pt_week',String(currentWeek));openExercise=null;renderHome();renderWorkout();renderProgress();closeModal('weekModa[...]
+function updateFooter(){const ws=weekStatus(),d=dayObj(),st=dayStatus(d);$('footerSmall').textContent=`Uge ${currentWeek} · ${weekdayNames[d.key]||d.label}`;$('footerMain').textContent=`${st.pct[...]
+function openModal(id){$(id).classList.add('open')}function closeModal(id){$(id).classList.remove('open')}document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>close[...]
+$('themeButton').addEventListener('click',()=>applyTheme(theme==='dark'?'light':'dark',true));$('depthButton').addEventListener('click',()=>{document.querySelectorAll('[data-depth]').forEach(b=>b[...]
+$('exportBtn').addEventListener('click',()=>{const data={version:6,exportedAt:new Date().toISOString(),storage:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.start[...]
+applyTheme(theme);$('programName').textContent=programs[currentProgram].title;renderHome();renderWorkout();renderProgress();setView('home');renderRest();
+</script>
+</body>
+</html>
